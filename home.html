@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhashitha Tech | Boom Boom Billionaires</title>
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #121212;
+      color: #eee;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a {
+      color: #39FF14;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #FFD700;
+    }
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background-color: #1c1c1c;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #FFD700;
+      letter-spacing: 3px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul li {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    /* Hero */
+    header.hero {
+      flex: 1;
+      padding: 6rem 3rem 4rem;
+      text-align: center;
+      background: linear-gradient(135deg, #39FF14 0%, #FFD700 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      font-size: 2.8rem;
+      user-select: none;
+    }
+    .hero-subtitle {
+      color: #eee;
+      font-size: 1.3rem;
+      margin-top: 0.5rem;
+      font-weight: 400;
+      background: none;
+      -webkit-text-fill-color: initial;
+    }
+    /* Sections style */
+    section {
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+    section h2 {
+      color: #FFD700;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 2rem;
+      user-select: none;
+    }
+    section p {
+      color: #ccc;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      text-align: center;
+      user-select: text;
+    }
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 3rem 0 4rem;
+      flex-wrap: wrap;
+      max-width: 900px;
+    }
+    .stat {
+      background: #1c1c1c;
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #39FF14AA;
+      width: 160px;
+      user-select: none;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .stat .number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #39FF14;
+    }
+    .stat .label {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #eee;
+    }
+    /* Button */
+    .btn {
+      display: inline-block;
+      background-color: #39FF14;
+      color: #121212;
+      font-weight: 700;
+      padding: 0.75rem 2rem;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 0 12px #39FF14AA;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      margin: 2rem auto 3rem;
+      user-select: none;
+      text-align: center;
+      text-decoration: none;
+      width: max-content;
+    }
+    .btn:hover {
+      background-color: #FFD700;
+      color: #121212;
+      box-shadow: 0 0 15px #FFD700AA;
+    }
+    /* Footer */
+    footer {
+      background-color: #1c1c1c;
+      color: #555;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+    footer a {
+      margin: 0 0.8rem;
+      color: #39FF14;
+      font-weight: 600;
+    }
+    footer a:hover {
+      color: #FFD700;
+    }
+    /* Technical Skills section */
+    #skills p code {
+      background:#222; 
+      padding:0.2rem 0.4rem; 
+      border-radius:4px; 
+      font-family: monospace;
+      margin: 0 0.3rem;
+      user-select: text;
+    }
+    /* Projects */
+    #projects ul {
+      list-style: none;
+      padding-left: 0;
+      color: #ccc;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      user-select: text;
+    }
+    #projects ul li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    #projects ul li::before {
+      content: "▶";
+      color: #39FF14;
+      position: absolute;
+      left: 0;
+      top: 0;
+      user-select: none;
+    }
+    /* Responsive Improvements */
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.5rem 1.5rem;
+      }
+      nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      nav ul li {
+        font-size: 0.9rem;
+      }
+      header.hero {
+        font-size: 2rem !important;
+        padding: 4rem 1.5rem 3rem !important;
+      }
+      .hero-subtitle {
+        font-size: 1rem !important;
+        margin-top: 0.3rem !important;
+      }
+      section {
+        padding: 0 1rem;
+        margin-bottom: 2.5rem;
+      }
+      section h2 {
+        font-size: 1.6rem !important;
+      }
+      section p {
+        font-size: 1rem !important;
+      }
+      .stats {
+        gap: 1.5rem !important;
+        max-width: 100% !important;
+        padding: 0 1rem;
+        justify-content: space-around !important;
+      }
+      .stat {
+        width: 130px !important;
+        padding: 1.3rem 1.8rem !important;
+        box-shadow: 0 0 8px #39FF14AA !important;
+      }
+      .stat .number {
+        font-size: 2rem !important;
+      }
+      .btn {
+        width: 90% !important;
+        font-size: 1.1rem !important;
+        padding: 0.7rem 0 !important;
+        margin: 1.5rem auto 3rem !important;
+        box-shadow: 0 0 10px #39FF14AA !important;
+      }
+      footer {
+        font-size: 0.85rem !important;
+        padding: 0.8rem 1rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">BOOM BOOM BILLIONAIRES</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    Bhashitha Tech  
+    <div class="hero-subtitle">Coder | Kali Linux Operator | 4+ Years Experience Crypto Trader </div>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am Bhashitha, a professional crypto trader and coder with over 4 years of experience.  
+      I specialize in Smart Money Concepts (SMC), CRT, and retail trading strategies.  
+      I am also a Kali Linux operator with strong skills in cybersecurity and ethical hacking.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>My Technical Skills</h2>
+    <p>
+      <code>Python</code><code>Seeker</code><code>JavaScript</code><code>Kali Linux</code><code>Nmap</code><code>Burp Suite</code><code>Wireshark</code><code>Ethical Hacking</code><code>HTML/CSS</code><code>PHP</code><code>Linux Server Admin</code>
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul>
+      <li><strong>Crypto Signal Bot</strong> — Automated Telegram bot for live crypto trading signals using Python and Telegram API.</li>
+      <li><strong>Security Scanner</strong> — Custom network vulnerability scanner script developed with Nmap and Bash.</li>
+      <li><strong>Trading Dashboard</strong> — Web dashboard built with HTML, CSS, and JavaScript for real-time PNL tracking and analytics.</li>
+      <li><strong>Educational YouTube Series</strong> — Videos teaching Python programming, trading strategies, and cybersecurity basics.</li>
+    </ul>
+  </section>
+
+  <section id="stats" class="stats">
+    <div class="stat">
+      <div class="number" data-target="91">0</div>
+      <div class="label">Win Rate %</div>
+    </div>
+    <div class="stat">
+      <div class="number" data-target="17000">0</div>
+      <div class="label">Total Net Gain %</div>
+    </div>
+    <div class="stat">
+      <div class="number" data-target="450">0</div>
+      <div class="label">Total Trades</div>
+    </div>
+  </section>
+
+  <section id="vip" style="text-align:center;">
+    <a href="https://t.me/boomboombillionairess" target="_blank" rel="noopener" class="btn">Join Boom Boom Billionaires Free Channel</a>
+  </section>
+
+  <footer id="contact">
+    <p>Contact me on  
+      <a href="https://t.me/Bhashithatech" target="_blank" rel="noopener">Telegram</a> |  
+      <a href="https://www.youtube.com/channel/UC76k32ZDEUIIQ0R0MPTB0_Q?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
+    </p>
+    <p>&copy; 2025 Bhashitha Tech. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Animate stats counters
+    const counters = document.querySelectorAll('.number');
+    const speed = 200; // lower is faster
+
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+
+        const increment = target / speed;
+
+        if(count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 15);
+        } else {
+          counter.innerText = target;
+        }
+      };
+
+      updateCount();
+    });
+  </script>
+</body>
+</html>
